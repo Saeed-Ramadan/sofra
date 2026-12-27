@@ -1564,3 +1564,144 @@ img {
   opacity: 1;
   transform: translateY(0);
 }
+
+
+/* =========================================================
+   قسم المطابخ (الشرقي، الآسيوي، الأوروبي) - متجاوب بالكامل
+   ========================================================= */
+.cuisine-section {
+  margin: 1.5rem 0 1.25rem;
+}
+
+.cuisine-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.cuisine-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface, #ffffff);
+  border: 1.5px solid var(--border, #e7e0d6);
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: right;
+  font-family: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.cuisine-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary, #9e3422);
+  box-shadow: 0 8px 20px rgba(158, 52, 34, 0.08);
+}
+
+.cuisine-card.active {
+  background: linear-gradient(135deg, #9e3422 0%, #7d2617 100%);
+  border-color: #9e3422;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(158, 52, 34, 0.22);
+}
+
+.cuisine-icon {
+  font-size: 1.65rem;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(158, 52, 34, 0.08);
+}
+
+.cuisine-card.active .cuisine-icon {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cuisine-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.cuisine-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cuisine-desc {
+  font-size: 0.75rem;
+  color: var(--muted, #78716c);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cuisine-card.active .cuisine-desc {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cuisine-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(158, 52, 34, 0.1);
+  color: #9e3422;
+  flex-shrink: 0;
+}
+
+.cuisine-card.active .cuisine-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.cuisine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #9e3422;
+  background: rgba(158, 52, 34, 0.08);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 992px) {
+  .cuisine-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cuisine-tabs {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+  }
+
+  .cuisine-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cuisine-card {
+    flex: 0 0 74%;
+    scroll-snap-align: start;
+    padding: 0.75rem 0.85rem;
+  }
+}
