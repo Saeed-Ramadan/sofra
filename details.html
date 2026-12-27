@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تفاصيل الطبق | مطعم سُفرة</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="back-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          العودة للمنيو
+        </a>
+        <span id="headerTablePill" class="table-pill hidden"></span>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="dishNotFound" class="empty-state hidden" style="margin-top: 24px">
+        <p style="margin-bottom: 14px">عذراً، لم يتم العثور على هذا الطبق.</p>
+        <a href="index.html" class="btn btn-primary" style="display: inline-flex"
+          >العودة إلى المنيو</a
+        >
+      </div>
+
+      <section id="detailsLayout" class="details-layout hidden">
+        <div class="details-image-wrap">
+          <img id="dishImage" src="" alt="" />
+          <div id="dishBadges" class="dish-badges"></div>
+        </div>
+
+        <div class="details-card">
+          <h1 id="dishTitle" class="details-title"></h1>
+          <div class="dish-price" id="dishBasePrice" style="font-size: 1.15rem"></div>
+
+          <div class="details-meta">
+            <span id="dishPrepTime" class="meta-tag"></span>
+            <span id="dishCalories" class="meta-tag"></span>
+          </div>
+
+          <p id="dishDescription" class="details-desc"></p>
+
+          <div id="allergensBox" class="allergens-box hidden">
+            <strong>تنبيه مسببات الحساسية:</strong>
+            <div id="allergensTags" class="allergen-tags"></div>
+          </div>
+
+          <div id="sizesSection" class="sizes-section hidden">
+            <h3>اختر الحجم</h3>
+            <div id="sizesList" class="size-options"></div>
+          </div>
+
+          <div id="addonsSection" class="addons-section">
+            <h3>إضافات اختيارية</h3>
+            <div id="addonsList"></div>
+          </div>
+
+          <div class="notes-box">
+            <label for="dishNotes">ملاحظات خاصة على الطبق (اختياري)</label>
+            <textarea
+              id="dishNotes"
+              placeholder="مثال: بدون بصل، تسوية زيادة، صوص جانبي..."
+            ></textarea>
+          </div>
+
+          <div class="qty-and-submit">
+            <div class="qty-control" aria-label="الكمية">
+              <button type="button" id="qtyDecrease" class="qty-btn" aria-label="إنقاص">
+                -
+              </button>
+              <span id="qtyValue" class="qty-value">1</span>
+              <button type="button" id="qtyIncrease" class="qty-btn" aria-label="زيادة">
+                +
+              </button>
+            </div>
+            <button type="button" id="addToCartBtn" class="btn btn-primary">
+              إضافة إلى الطلب (<span id="liveTotalPrice">0</span>)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" style="padding-bottom: 32px">
+      <div class="container">
+        <div class="footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0">
+          <span>© 2026 مطعم سُفرة — مأكولات شرقية ومشويات على الفحم</span>
+          <a href="index.html">العودة إلى المنيو الرئيسي</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/details.js"></script>
+  </body>
+</html>

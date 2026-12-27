@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حجوزات الحفلات والمجموعات | مطعم سُفرة</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="back-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          العودة للمنيو
+        </a>
+        <span class="table-pill">عروض المجموعات والحفلات</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="menu-hero" style="margin-bottom: 18px">
+        <div class="menu-hero-top">
+          <span class="hero-eyebrow">خصومات تصل إلى 20% للمجموعات</span>
+        </div>
+        <h2>احجز حفلتك أو عزومتك في مطعم سُفرة</h2>
+        <p>
+          اختر الباقة المناسبة لعدد الضيوف، واحصل على خصم فوري وتجهيز خاص للطاولات
+          بأعياد الميلاد، العزومات العائلية، واجتماعات الشركات.
+        </p>
+      </section>
+
+      <div class="checkout-grid">
+        <section class="panel" aria-label="باقات الحفلات">
+          <h2 class="panel-title">1. اختر باقة المجموعة</h2>
+          <div id="packagesList"></div>
+        </section>
+
+        <section class="panel" aria-label="بيانات الحجز">
+          <h2 class="panel-title">2. تفاصيل الحجز والتأكيد</h2>
+          <form id="eventForm">
+            <div class="form-group">
+              <label for="guestsCount">عدد الأفراد *</label>
+              <input
+                type="number"
+                id="guestsCount"
+                class="form-control"
+                min="6"
+                max="100"
+                value="10"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="eventDate">تاريخ المناسبة *</label>
+              <input type="date" id="eventDate" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label for="eventTime">الوقت المفضل *</label>
+              <input type="time" id="eventTime" class="form-control" value="19:00" required />
+            </div>
+
+            <div class="form-group">
+              <label for="eventName">الاسم *</label>
+              <input
+                type="text"
+                id="eventName"
+                class="form-control"
+                placeholder="أدخل اسمك"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="eventPhone">رقم الموبايل *</label>
+              <input
+                type="tel"
+                id="eventPhone"
+                class="form-control"
+                placeholder="01xxxxxxxxx"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="eventNotes">ملاحظات إضافية (تزيين، تورتة، إلخ)</label>
+              <textarea
+                id="eventNotes"
+                class="form-control"
+                rows="2"
+                placeholder="اختياري..."
+              ></textarea>
+            </div>
+
+            <div class="total-line" style="margin-bottom: 14px">
+              <span>التكلفة التقديرية بعد الخصم</span>
+              <span id="eventEstimatedTotal" style="color: var(--primary)">0 ج.م</span>
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp" style="width: 100%">
+              إرسال طلب الحجز عبر واتساب
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer" style="padding-bottom: 32px">
+      <div class="container">
+        <div class="footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0">
+          <span>© 2026 مطعم سُفرة — حجوزات الحفلات والمجموعات</span>
+          <a href="index.html">العودة إلى المنيو الرئيسي</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+      (function () {
+        const packagesList = document.getElementById('packagesList');
+        const guestsInput = document.getElementById('guestsCount');
+        const totalDisplay = document.getElementById('eventEstimatedTotal');
+        const form = document.getElementById('eventForm');
+
+        let selectedPkg = PARTY_PACKAGES[0];
+
+        function renderPackages() {
+          packagesList.innerHTML = '';
+          PARTY_PACKAGES.forEach((pkg) => {
+            const card = document.createElement('div');
+            card.className = `package-card ${
+              selectedPkg.id === pkg.id ? 'active' : ''
+            }`;
+            card.innerHTML = `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px">
+                <strong style="font-size:0.98rem">${pkg.name}</strong>
+                <span class="badge badge-offer">خصم ${pkg.discountPercent}%</span>
+              </div>
+              <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:8px">${pkg.description}</p>
+              <div style="font-size:0.85rem; font-weight:700; color:var(--primary)">
+                ${formatPrice(pkg.pricePerPerson)} / للفرد (الحد الأدنى ${pkg.minGuests} أفراد)
+              </div>
+            `;
+            card.addEventListener('click', () => {
+              selectedPkg = pkg;
+              if (Number(guestsInput.value) < pkg.minGuests) {
+                guestsInput.value = pkg.minGuests;
+              }
+              guestsInput.min = pkg.minGuests;
+              renderPackages();
+              updateEstimate();
+            });
+            packagesList.appendChild(card);
+          });
+        }
+
+        function updateEstimate() {
+          const guests = Math.max(
+            selectedPkg.minGuests,
+            Number(guestsInput.value) || selectedPkg.minGuests
+          );
+          const rawTotal = guests * selectedPkg.pricePerPerson;
+          const discounted = Math.round(
+            rawTotal * (1 - selectedPkg.discountPercent / 100)
+          );
+          totalDisplay.textContent = formatPrice(discounted);
+          return { guests, discounted };
+        }
+
+        guestsInput.addEventListener('input', updateEstimate);
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const { guests, discounted } = updateEstimate();
+          const date = document.getElementById('eventDate').value;
+          const time = document.getElementById('eventTime').value;
+          const name = document.getElementById('eventName').value.trim();
+          const phone = document.getElementById('eventPhone').value.trim();
+          const notes = document.getElementById('eventNotes').value.trim();
+
+          const lines = [
+            `*طلب حجز حفلة / مجموعة - ${RESTAURANT_CONFIG.name}*`,
+            `الباقة: ${selectedPkg.name} (خصم ${selectedPkg.discountPercent}%)`,
+            `عدد الأفراد: ${guests}`,
+            `التاريخ: ${date} | الوقت: ${time}`,
+            `الاسم: ${name}`,
+            `الموبايل: ${phone}`,
+            notes ? `ملاحظات: ${notes}` : '',
+            `التكلفة التقديرية بعد الخصم: ${formatPrice(discounted)}`,
+          ].filter(Boolean);
+
+          window.open(
+            `https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+              lines.join('\n')
+            )}`,
+            '_blank',
+            'noopener'
+          );
+        });
+
+        renderPackages();
+        updateEstimate();
+      })();
+    </script>
+  </body>
+</html>

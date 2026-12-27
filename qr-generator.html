@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مولّد أكواد QR للترابيزات | مطعم سُفرة</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <style>
+      .qr-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .qr-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        break-inside: avoid;
+      }
+      .qr-box {
+        display: flex;
+        justify-content: center;
+        margin: 12px auto;
+      }
+      .qr-url {
+        font-size: 0.72rem;
+        color: var(--text-secondary);
+        word-break: break-all;
+        direction: ltr;
+        margin-bottom: 10px;
+      }
+      @media print {
+        .site-header,
+        .site-footer,
+        .qr-controls-panel,
+        .qr-download-btn {
+          display: none !important;
+        }
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <svg
+            class="brand-logo-svg"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect width="48" height="48" rx="14" fill="#9E3422" />
+            <circle cx="24" cy="24" r="19" stroke="#E5C07B" stroke-opacity="0.45" stroke-width="1.2" />
+            <path
+              d="M12 31.5H36C36 24.8726 30.6274 19.5 24 19.5C17.3726 19.5 12 24.8726 12 31.5Z"
+              stroke="#FFFFFF"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="M10 34.5H38" stroke="#E5C07B" stroke-width="2" stroke-linecap="round" />
+            <circle cx="24" cy="16.5" r="2" fill="#E5C07B" />
+          </svg>
+          <div class="brand-text">
+            <h1>مولّد QR الترابيزات</h1>
+            <p>لوحة مساعدة لمدير المطعم</p>
+          </div>
+        </a>
+        <a href="index.html" class="back-btn">عرض المنيو</a>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 20px">
+      <section class="panel qr-controls-panel">
+        <h2 class="panel-title">إنشاء أكواد QR للترابيزات</h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+          "
+        >
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="baseUrlInput">رابط المنيو الأساسي</label>
+            <input
+              type="url"
+              id="baseUrlInput"
+              class="form-control"
+              style="direction: ltr"
+            />
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="tablesCountInput">عدد الترابيزات</label>
+            <input
+              type="number"
+              id="tablesCountInput"
+              class="form-control"
+              min="1"
+              max="100"
+              value="10"
+            />
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap">
+          <button type="button" id="generateQrBtn" class="btn btn-primary" style="flex: 0 1 auto">
+            توليد الأكواد
+          </button>
+          <button type="button" id="printQrBtn" class="btn btn-secondary">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            طباعة جميع الأكواد
+          </button>
+        </div>
+      </section>
+
+      <section id="qrGrid" class="qr-grid" aria-label="أكواد QR"></section>
+    </main>
+
+    <footer class="site-footer" style="padding-bottom: 32px">
+      <div class="container">
+        <div class="footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0">
+          <span>© 2026 مطعم سُفرة — إدارة أكواد الترابيزات</span>
+          <a href="index.html">العودة إلى المنيو الرئيسي</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+      (function () {
+        const baseUrlInput = document.getElementById('baseUrlInput');
+        const tablesCountInput = document.getElementById('tablesCountInput');
+        const generateQrBtn = document.getElementById('generateQrBtn');
+        const printQrBtn = document.getElementById('printQrBtn');
+        const qrGrid = document.getElementById('qrGrid');
+
+        const defaultBase = window.location.href.replace(
+          /qr-generator\.html.*$/i,
+          'index.html'
+        );
+        baseUrlInput.value = defaultBase;
+        tablesCountInput.value = RESTAURANT_CONFIG.defaultTableCount || 10;
+
+        function generateAll() {
+          const base = baseUrlInput.value.trim();
+          const count = Math.min(Math.max(Number(tablesCountInput.value) || 1, 1), 100);
+          qrGrid.innerHTML = '';
+
+          for (let i = 1; i <= count; i++) {
+            const separator = base.includes('?') ? '&' : '?';
+            const targetUrl = `${base}${separator}table=${i}`;
+
+            const card = document.createElement('div');
+            card.className = 'qr-card';
+            card.innerHTML = `
+              <div style="font-weight: 700; font-size: 1.02rem; color: var(--primary)">
+                ${RESTAURANT_CONFIG.name}
+              </div>
+              <div style="font-weight: 600; margin-top: 2px">ترابيزة رقم ${i}</div>
+              <div class="qr-box" id="qr-${i}"></div>
+              <div class="qr-url">${targetUrl}</div>
+              <a href="${targetUrl}" target="_blank" class="btn btn-secondary qr-download-btn" style="padding: 6px 12px; font-size: 0.82rem">
+                تجربة الرابط
+              </a>
+            `;
+            qrGrid.appendChild(card);
+
+            if (typeof QRCode !== 'undefined') {
+              new QRCode(document.getElementById(`qr-${i}`), {
+                text: targetUrl,
+                width: 150,
+                height: 150,
+                colorDark: '#1c1917',
+                colorLight: '#ffffff',
+              });
+            }
+          }
+        }
+
+        generateQrBtn.addEventListener('click', generateAll);
+        printQrBtn.addEventListener('click', () => window.print());
+        generateAll();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مطعم سُفرة | المنيو الإلكتروني</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <svg
+            class="brand-logo-svg"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect width="48" height="48" rx="14" fill="#9E3422" />
+            <circle cx="24" cy="24" r="19" stroke="#E5C07B" stroke-opacity="0.45" stroke-width="1.2" />
+            <path
+              d="M12 31.5H36C36 24.8726 30.6274 19.5 24 19.5C17.3726 19.5 12 24.8726 12 31.5Z"
+              stroke="#FFFFFF"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="M10 34.5H38" stroke="#E5C07B" stroke-width="2" stroke-linecap="round" />
+            <circle cx="24" cy="16.5" r="2" fill="#E5C07B" />
+            <path
+              d="M20 13.5C20 12 21.5 11 21.5 9.5M24 12.5C24 11 25.5 10 25.5 8.5M28 13.5C28 12 29.5 11 29.5 9.5"
+              stroke="#E5C07B"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <div class="brand-text">
+            <h1 id="restaurantName">مطعم سُفرة</h1>
+            <p id="restaurantTagline">مأكولات شرقية ومشويات على الفحم</p>
+          </div>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="callWaiterBtn" class="header-action-btn">
+            <svg class="icon-svg" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            نداء الويتر
+          </button>
+          <button type="button" id="requestBillBtn" class="header-action-btn">
+            <svg class="icon-svg" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2-3-2z" stroke-linejoin="round" />
+            </svg>
+            طلب الحساب
+          </button>
+          <span id="headerTablePill" class="table-pill hidden"></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="menu-hero" aria-label="ترحيب بالمطعم">
+        <div class="menu-hero-top">
+          <span class="hero-eyebrow">أصالة الطعم الشرقي</span>
+          <span class="hero-hours">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" stroke-linecap="round" />
+            </svg>
+            مفتوح يومياً من 12 ظهراً حتى 2 صباحاً
+          </span>
+        </div>
+        <h2>أهلاً بك على مائدة سُفرة</h2>
+        <p>
+          تصفح أطباقنا المحضرة طازجة يومياً، اختر إضافاتك المفضلة، وأرسل طلبك مباشرة من
+          طاولتك بكل سهولة.
+        </p>
+      </section>
+
+      <section id="offersSection" class="offers-section hidden" aria-label="عروض اليوم">
+        <div class="section-title">
+          <span>عروض اليوم المميزة</span>
+        </div>
+        <div id="offersStrip" class="offers-strip"></div>
+      </section>
+
+      <section class="hero-controls" aria-label="البحث والتصنيفات">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="ابحث عن طبق أو مشروب..."
+            aria-label="ابحث في المنيو"
+          />
+        </div>
+        <div id="categoriesBar" class="categories-bar" role="tablist"></div>
+      </section>
+
+      <section aria-label="قائمة الطعام">
+        <div class="section-title">
+          <span id="currentCategoryTitle">جميع الأصناف</span>
+          <span id="itemsCount" class="items-count"></span>
+        </div>
+        <div id="menuGrid" class="menu-grid"></div>
+        <div id="emptyMenuState" class="empty-state hidden">
+          لا توجد أصناف مطابقة لبحثك. جرّب كلمة أخرى أو اختر قسماً آخر.
+        </div>
+      </section>
+
+      <section class="events-banner" aria-label="حجوزات الحفلات والمجموعات">
+        <div>
+          <h3>تخطط لعزومة أو حفلة في مطعمنا؟</h3>
+          <p>
+            احجز طاولة لمجموعتك (6 أفراد فأكثر) واحصل على خصومات تصل إلى 20% وتجهيز خاص
+            لأعياد الميلاد والمناسبات.
+          </p>
+        </div>
+        <a href="events.html" class="btn btn-primary" style="flex: 0 0 auto">
+          احجز باقة المجموعة الآن
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="brand" style="margin-bottom: 10px">
+              <svg
+                class="brand-logo-svg"
+                style="width: 36px; height: 36px"
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <rect width="48" height="48" rx="14" fill="#9E3422" />
+                <path
+                  d="M12 31.5H36C36 24.8726 30.6274 19.5 24 19.5C17.3726 19.5 12 24.8726 12 31.5Z"
+                  stroke="#FFFFFF"
+                  stroke-width="2"
+                />
+                <path d="M10 34.5H38" stroke="#E5C07B" stroke-width="2" stroke-linecap="round" />
+                <circle cx="24" cy="16.5" r="2" fill="#E5C07B" />
+              </svg>
+              <div class="brand-text">
+                <h1 style="font-size: 1.05rem">مطعم سُفرة</h1>
+              </div>
+            </div>
+            <p>
+              نقدم أشهى المأكولات الشرقية والمشويات على الفحم بأجود المكونات الطازجة وخدمة
+              سريعة تليق بكم.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>روابط سريعة</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">القائمة الرئيسية</a></li>
+              <li><a href="events.html">حجوزات الحفلات والمجموعات</a></li>
+              <li><a href="checkout.html">سلة الطلبات</a></li>
+              <li><a href="summary.html">آخر فاتورة طلب</a></li>
+              <li><a href="qr-generator.html">إدارة أكواد QR للترابيزات</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>التواصل ومواعيد العمل</h3>
+            <ul class="footer-links">
+              <li>يومياً: 12:00 ظهراً – 2:00 صباحاً</li>
+              <li>العنوان: شارع التحرير، وسط البلد</li>
+              <li>الدفع المتاح: كاش أو محفظة إلكترونية</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 مطعم سُفرة. جميع الحقوق محفوظة.</span>
+          <span>منيو إلكتروني تفاعلي</span>
+        </div>
+      </div>
+    </footer>
+
+    <a href="checkout.html" id="floatingCart" class="floating-cart hidden">
+      <div class="cart-summary-info">
+        <span id="floatingCartCount" class="cart-count-badge">0</span>
+        <span id="floatingCartTotal" class="cart-total-text">0 ج.م</span>
+      </div>
+      <span class="cart-action-label">
+        عرض الطلب وإتمام الدفع
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+    </a>
+
+    <!-- نافذة نداء الويتر / طلب الحساب -->
+    <div id="serviceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="serviceModalTitle" style="font-weight: 700">خدمة الطاولة</h3>
+          <button type="button" id="closeServiceModal" class="modal-close" aria-label="إغلاق">×</button>
+        </div>
+        <p id="serviceModalDesc" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px"></p>
+        <div class="form-group">
+          <label for="serviceTableInput">رقم الترابيزة</label>
+          <input type="number" id="serviceTableInput" class="form-control" min="1" max="200" placeholder="مثال: 5" />
+        </div>
+        <button type="button" id="confirmServiceBtn" class="btn btn-whatsapp" style="width: 100%">
+          إرسال الطلب عبر واتساب
+        </button>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

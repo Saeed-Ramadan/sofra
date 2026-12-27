@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إتمام الطلب | مطعم سُفرة</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="back-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          إضافة أصناف أخرى
+        </a>
+        <span id="headerTablePill" class="table-pill hidden"></span>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="emptyCartState" class="empty-state hidden" style="margin-top: 24px">
+        <p style="margin-bottom: 14px">سلة الطلبات فارغة حالياً.</p>
+        <a href="index.html" class="btn btn-primary" style="display: inline-flex"
+          >تصفح المنيو</a
+        >
+      </div>
+
+      <div id="checkoutGrid" class="checkout-grid hidden">
+        <!-- مراجعة الأصناف -->
+        <section class="panel" aria-label="مراجعة الطلب">
+          <h2 class="panel-title">أصناف طلبك</h2>
+          <div id="cartItemsList"></div>
+
+          <div id="upsellBox" class="upsell-box hidden">
+            <div class="upsell-title">أكمل وجبتك بمشروب أو تحلية</div>
+            <div id="upsellStrip" class="upsell-strip"></div>
+          </div>
+
+          <div class="form-group" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border)">
+            <label for="promoCodeInput">كود الخصم (اختياري — جرّب WELCOME10)</label>
+            <div class="promo-row">
+              <input
+                type="text"
+                id="promoCodeInput"
+                class="form-control"
+                placeholder="أدخل كود الخصم"
+                style="text-transform: uppercase"
+              />
+              <button type="button" id="applyPromoBtn" class="btn btn-secondary">
+                تطبيق
+              </button>
+            </div>
+            <div id="promoAppliedBadge" class="promo-applied-badge hidden"></div>
+            <div id="promoError" class="error-msg hidden"></div>
+          </div>
+
+          <div id="discountRow" class="hidden" style="display: flex; justify-content: space-between; font-size: 0.92rem; color: var(--success); font-weight: 600; margin-top: 8px">
+            <span>الخصم</span>
+            <span id="checkoutDiscount">0 ج.م</span>
+          </div>
+
+          <div class="total-line">
+            <span>الإجمالي</span>
+            <span id="checkoutTotal" style="color: var(--primary)">0 ج.م</span>
+          </div>
+        </section>
+
+        <!-- بيانات العميل والدفع -->
+        <section class="panel" aria-label="بيانات العميل والدفع">
+          <h2 class="panel-title">بياناتك وطريقة الدفع</h2>
+          <form id="checkoutForm" novalidate>
+            <div class="form-group">
+              <label for="customerName">الاسم *</label>
+              <input
+                type="text"
+                id="customerName"
+                class="form-control"
+                placeholder="أدخل اسمك"
+                required
+              />
+              <div id="nameError" class="error-msg hidden"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">رقم الموبايل *</label>
+              <input
+                type="tel"
+                id="customerPhone"
+                class="form-control"
+                placeholder="01xxxxxxxxx"
+                required
+              />
+              <div id="phoneError" class="error-msg hidden"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="tableNumber">رقم الترابيزة *</label>
+              <input
+                type="number"
+                id="tableNumber"
+                class="form-control"
+                min="1"
+                max="200"
+                placeholder="مثال: 5"
+                required
+              />
+              <div id="tableError" class="error-msg hidden"></div>
+            </div>
+
+            <div class="form-group">
+              <label>طريقة الدفع *</label>
+              <div class="payment-options">
+                <label class="payment-option active" id="optCash">
+                  <input type="radio" name="paymentMethod" value="cash" checked />
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                  <span>كاش</span>
+                </label>
+                <label class="payment-option" id="optWallet">
+                  <input type="radio" name="paymentMethod" value="wallet" />
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                    <rect x="14" y="9" width="8" height="6" rx="1" />
+                  </svg>
+                  <span>محفظة إلكترونية</span>
+                </label>
+              </div>
+
+              <div id="walletBox" class="wallet-box hidden">
+                <div style="font-size: 0.88rem; font-weight: 600">
+                  يرجى التحويل على رقم (<span id="walletProviderLabel"></span>):
+                </div>
+                <div class="wallet-number-row">
+                  <span id="walletNumberDisplay" class="wallet-number"></span>
+                  <button type="button" id="copyWalletBtn" class="copy-btn">
+                    نسخ الرقم
+                  </button>
+                </div>
+                <div class="form-group" style="margin-bottom: 0">
+                  <label for="walletSenderPhone">رقم الموبايل المحوّل منه *</label>
+                  <input
+                    type="tel"
+                    id="walletSenderPhone"
+                    class="form-control"
+                    placeholder="أدخل الرقم الذي تم التحويل منه"
+                  />
+                  <div id="walletError" class="error-msg hidden"></div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%; margin-top: 8px"
+            >
+              تأكيد الطلب وعرض الملخص
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer" style="padding-bottom: 32px">
+      <div class="container">
+        <div class="footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0">
+          <span>© 2026 مطعم سُفرة — مأكولات شرقية ومشويات على الفحم</span>
+          <a href="index.html">العودة إلى المنيو الرئيسي</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>
