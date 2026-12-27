@@ -3,12 +3,14 @@
  */
 
 (function () {
+  let activeCuisine = 'all';
   let activeCategory = 'all';
   let searchQuery = '';
   let pendingServiceType = 'waiter';
 
   const offersSection = document.getElementById('offersSection');
   const offersStrip = document.getElementById('offersStrip');
+  const cuisineBar = document.getElementById('cuisineBar');
   const categoriesBar = document.getElementById('categoriesBar');
   const menuGrid = document.getElementById('menuGrid');
   const emptyState = document.getElementById('emptyMenuState');
@@ -83,6 +85,38 @@
     });
   }
 
+  function renderCuisines() {
+    if (!cuisineBar || typeof CUISINES === 'undefined') return;
+    cuisineBar.innerHTML = '';
+
+    CUISINES.forEach((cuisine) => {
+      const count =
+        cuisine.id === 'all'
+          ? MENU_ITEMS.length
+          : MENU_ITEMS.filter((item) => item.cuisine === cuisine.id).length;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      btn.setAttribute('aria-selected', String(cuisine.id === activeCuisine));
+      btn.className = `cuisine-card ${cuisine.id === activeCuisine ? 'active' : ''}`;
+      btn.innerHTML = `
+        <span class="cuisine-icon" aria-hidden="true">${cuisine.icon}</span>
+        <div class="cuisine-meta">
+          <span class="cuisine-name">${cuisine.label}</span>
+          <span class="cuisine-desc">${cuisine.desc}</span>
+        </div>
+        <span class="cuisine-count">${count}</span>
+      `;
+      btn.addEventListener('click', () => {
+        activeCuisine = cuisine.id;
+        renderCuisines();
+        renderMenu();
+      });
+      cuisineBar.appendChild(btn);
+    });
+  }
+
   function renderCategories() {
     categoriesBar.innerHTML = '';
     CATEGORIES.forEach((cat) => {
@@ -104,13 +138,15 @@
   function renderMenu() {
     const query = searchQuery.trim().toLowerCase();
     const filtered = MENU_ITEMS.filter((item) => {
+      const matchesCuisine =
+        activeCuisine === 'all' || item.cuisine === activeCuisine;
       const matchesCat =
         activeCategory === 'all' || item.category === activeCategory;
       const matchesSearch =
         !query ||
         item.name.toLowerCase().includes(query) ||
         item.description.toLowerCase().includes(query);
-      return matchesCat && matchesSearch;
+      return matchesCuisine && matchesCat && matchesSearch;
     });
 
     itemsCount.textContent = `${filtered.length} صنف`;
@@ -140,6 +176,14 @@
         })
         .join('');
 
+      const cuisineObj =
+        typeof CUISINES !== 'undefined'
+          ? CUISINES.find((c) => c.id === item.cuisine)
+          : null;
+      const cuisineBadgeHtml = cuisineObj
+        ? `<span class="cuisine-pill">${cuisineObj.icon} ${cuisineObj.label}</span>`
+        : '';
+
       card.innerHTML = `
         <div class="dish-thumb">
           <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='${FALLBACK_SVG}'" />
@@ -147,6 +191,7 @@
         </div>
         <div class="dish-info">
           <div>
+            ${cuisineBadgeHtml}
             <h2 class="dish-name">${item.name}</h2>
             <p class="dish-desc">${item.description}</p>
           </div>
@@ -280,6 +325,7 @@
 
   initRestaurantHeader();
   renderOffers();
+  renderCuisines();
   renderCategories();
   renderMenu();
   updateFloatingCart();

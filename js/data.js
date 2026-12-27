@@ -30,6 +30,13 @@ const CATEGORIES = [
   { id: 'desserts', label: 'الحلويات' },
 ];
 
+const CUISINES = [
+  { id: 'all', label: 'كل المطابخ', icon: '🌍', desc: 'تشكيلة متنوعة من أشهى الأطباق' },
+  { id: 'oriental', label: 'المطبخ الشرقي', icon: '🔥', desc: 'مشويات على الفحم وطواجن أصيلة' },
+  { id: 'asian', label: 'المطبخ الآسيوي', icon: '🥢', desc: 'نودلز، ترياكي، ونكهات آسيوية' },
+  { id: 'european', label: 'المطبخ الأوروبي', icon: '🍝', desc: 'باستا، بيتزا إيطالية، وستيك' },
+];
+
 const BADGE_LABELS = {
   popular: { text: 'الأكثر طلباً', className: 'badge-popular' },
   spicy: { text: 'حار', className: 'badge-spicy' },
@@ -368,3 +375,168 @@ const PARTY_PACKAGES = [
       'وجبات فردية متكاملة (شيش طاووق أو شاورما) مع بطاطس ومشروب لكل فرد.',
   },
 ];
+
+// إضافة أطباق آسيوية وأوروبية وتصنيف المطبخ لجميع الأصناف
+const ASIAN_AND_EUROPEAN_ITEMS = [
+  {
+    id: 'chicken-teriyaki-noodles',
+    name: 'نودلز دجاج ترياكي',
+    category: 'grills',
+    cuisine: 'asian',
+    price: 195,
+    isOffer: true,
+    originalPrice: 230,
+    description:
+      'نودلز مقلية مع شرائح دجاج مشوية بصوص الترياكي الياباني، خضروات طازجة، وبذور السمسم المحمصة.',
+    image:
+      'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
+    badges: ['popular', 'new'],
+    prepTime: '18 دقيقة',
+    calories: '590 سعرة',
+    allergens: ['صويا', 'سمسم', 'جلوتين'],
+    sizes: [
+      { id: 'regular', label: 'عادي', priceDelta: 0 },
+      { id: 'large', label: 'كبير', priceDelta: 55 },
+    ],
+    addons: [
+      { id: 'extra-chicken', name: 'دجاج ترياكي إضافي', price: 50 },
+      { id: 'spring-rolls', name: '2 سبرنج رولز خضار', price: 40 },
+    ],
+  },
+  {
+    id: 'sweet-sour-chicken',
+    name: 'دجاج سويت آند ساور مع أرز مقلي',
+    category: 'tagines',
+    cuisine: 'asian',
+    price: 210,
+    description:
+      'قطع دجاج مقرمشة مغلفة بصوص الأناناس الحلو والحامض مع فلفل ألوان وأرز مقلي على الطريقة الصينية.',
+    image:
+      'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80',
+    badges: ['new'],
+    prepTime: '20 دقيقة',
+    calories: '680 سعرة',
+    allergens: ['صويا', 'جلوتين'],
+    sizes: [
+      { id: 'regular', label: 'فردي', priceDelta: 0 },
+      { id: 'double', label: 'مزدوج', priceDelta: 120 },
+    ],
+    addons: [
+      { id: 'sweet-chili', name: 'صوص سويت تشيلي', price: 20 },
+    ],
+  },
+  {
+    id: 'sushi-california-roll',
+    name: 'كاليفورنيا سوشي رول (8 قطع)',
+    category: 'appetizers',
+    cuisine: 'asian',
+    price: 240,
+    description:
+      'رول سوشي طازج محشو بالكابوريا، الأفوكادو، والخيار مع الكافيار البرتقالي وصوص الصويا والوسابي.',
+    image:
+      'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+    badges: ['popular'],
+    prepTime: '15 دقيقة',
+    calories: '410 سعرة',
+    allergens: ['مأكولات بحرية', 'صويا', 'سمسم'],
+    sizes: [
+      { id: '8pcs', label: '8 قطع', priceDelta: 0 },
+      { id: '16pcs', label: '16 قطعة', priceDelta: 210 },
+    ],
+    addons: [
+      { id: 'spicy-mayo', name: 'سبايسي مايونيز', price: 20 },
+    ],
+  },
+  {
+    id: 'fettuccine-alfredo',
+    name: 'فيتوتشيني ألفريدو بالدجاج والمشروم',
+    category: 'tagines',
+    cuisine: 'european',
+    price: 215,
+    description:
+      'مكرونة فيتوتشيني إيطالية مطهوة في صوص الكريمة الغني بجبن البارميزان مع صدور الدجاج المشوية والمشروم.',
+    image:
+      'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=800&q=80',
+    badges: ['popular'],
+    prepTime: '18 دقيقة',
+    calories: '740 سعرة',
+    allergens: ['ألبان', 'جلوتين'],
+    sizes: [
+      { id: 'regular', label: 'عادي', priceDelta: 0 },
+      { id: 'large', label: 'كبير', priceDelta: 65 },
+    ],
+    addons: [
+      { id: 'extra-parmesan', name: 'جبن بارميزان إضافي', price: 30 },
+      { id: 'garlic-bread', name: 'خبز بالثوم (3 قطع)', price: 35 },
+    ],
+  },
+  {
+    id: 'margherita-pizza',
+    name: 'بيتزا مارجريتا نابوليتانا',
+    category: 'sandwiches',
+    cuisine: 'european',
+    price: 185,
+    isOffer: true,
+    originalPrice: 220,
+    description:
+      'عجينة إيطالية رقيقة مخبوزة في الفرن مع صوص الطماطم الإيطالي، جبن الموتزاريلا الطازج، وأوراق الريحان.',
+    image:
+      'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
+    badges: ['offer', 'popular'],
+    prepTime: '15 دقيقة',
+    calories: '650 سعرة',
+    allergens: ['جلوتين', 'ألبان'],
+    sizes: [
+      { id: 'medium', label: 'وسط (28 سم)', priceDelta: 0 },
+      { id: 'large', label: 'كبير (34 سم)', priceDelta: 60 },
+    ],
+    addons: [
+      { id: 'extra-mozzarella', name: 'موتزاريلا إضافية', price: 35 },
+      { id: 'pepperoni', name: 'إضافة بيبروني', price: 50 },
+    ],
+  },
+  {
+    id: 'ribeye-steak',
+    name: 'ستيك ريب آي مشوي بصوص الفلفل',
+    category: 'grills',
+    cuisine: 'european',
+    price: 420,
+    description:
+      'قطعة لحم ريب آي فاخرة مشوية حسب اختيارك، تقدم مع بطاطس مهروسة بالزبدة وخضار سوتيه وصوص الفلفل الأسود.',
+    image:
+      'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80',
+    badges: ['new'],
+    prepTime: '25 دقيقة',
+    calories: '790 سعرة',
+    allergens: ['ألبان'],
+    sizes: [
+      { id: '250g', label: '250 جرام', priceDelta: 0 },
+      { id: '350g', label: '350 جرام', priceDelta: 120 },
+    ],
+    addons: [
+      { id: 'mushroom-sauce', name: 'صوص مشروم إضافي', price: 35 },
+    ],
+  },
+  {
+    id: 'tiramisu-classic',
+    name: 'تيراميسو إيطالي كلاسيك',
+    category: 'desserts',
+    cuisine: 'european',
+    price: 115,
+    description:
+      'طبقات بسكويت السافوياردي المنقوع بالإسبريسو مع كريمة الماسكاربوني الناعمة ورشة الكاكاو الفاخر.',
+    image:
+      'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80',
+    badges: ['popular'],
+    prepTime: '5 دقائق',
+    calories: '380 سعرة',
+    allergens: ['ألبان', 'بيض', 'جلوتين'],
+    sizes: [{ id: 'single', label: 'قطعة', priceDelta: 0 }],
+    addons: [],
+  },
+];
+
+MENU_ITEMS.forEach((item) => {
+  if (!item.cuisine) item.cuisine = 'oriental';
+});
+MENU_ITEMS.push(...ASIAN_AND_EUROPEAN_ITEMS);
