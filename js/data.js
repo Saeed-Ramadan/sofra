@@ -18,6 +18,7 @@ const PROMO_CODES = {
   WELCOME10: { type: 'percent', value: 10, label: 'خصم ترحيبي 10%' },
   SUFRA20: { type: 'percent', value: 20, label: 'خصم خاص 20%' },
   SAVE30: { type: 'fixed', value: 30, label: 'خصم 30 ج.م' },
+  NEWYEAR27: { type: 'percent', value: 25, label: 'خصم رأس السنة 2027 (25%)' },
 };
 
 const CATEGORIES = [

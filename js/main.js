@@ -330,6 +330,30 @@
   renderMenu();
   updateFloatingCart();
 
+  // منطق بانر احتفالية السنة الجديدة 2027
+  const newYearBanner = document.getElementById('newYearBanner');
+  const closeNyBanner = document.getElementById('closeNyBanner');
+  const copyNyCodeBtn = document.getElementById('copyNyCodeBtn');
+  const nyCopyLabel = document.getElementById('nyCopyLabel');
+
+  if (closeNyBanner && newYearBanner) {
+    closeNyBanner.addEventListener('click', () => {
+      newYearBanner.classList.add('hidden');
+    });
+  }
+
+  if (copyNyCodeBtn && nyCopyLabel) {
+    copyNyCodeBtn.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('NEWYEAR27').catch(() => {});
+      }
+      nyCopyLabel.textContent = 'تم النسخ ✓';
+      setTimeout(() => {
+        nyCopyLabel.textContent = 'نسخ الكود';
+      }, 2000);
+    });
+  }
+
   // أنيميشن ظهور عند التمرير للأقسام السفلية
   const revealTargets = document.querySelectorAll('.events-banner, .site-footer');
   revealTargets.forEach((el) => el.classList.add('reveal-on-scroll'));
